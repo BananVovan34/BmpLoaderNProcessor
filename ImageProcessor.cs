@@ -12,21 +12,20 @@ namespace BmpLoaderNProcessor
         {
             Bitmap result = new Bitmap(source);
 
-            for (int y = 0; y < result.Height; y++)
+            for (int y = 0; y < result.Height; y++){
                 for (int x = 0; x < result.Width; x++)
                 {
                     Color c = result.GetPixel(x, y);
 
-                    int gray =
-                        (int)(0.3 * c.R +
-                              0.59 * c.G +
-                              0.11 * c.B);
+                    int gray = (int)(0.3 * c.R + 0.59 * c.G + 0.11 * c.B);
 
                     result.SetPixel(
                         x,
                         y,
-                        Color.FromArgb(gray, gray, gray));
+                        Color.FromArgb(gray, gray, gray)
+                     );
                 }
+            }
 
             return result;
         }
@@ -35,7 +34,7 @@ namespace BmpLoaderNProcessor
         {
             Bitmap result = new Bitmap(source);
 
-            for (int y = 0; y < result.Height; y++)
+            for (int y = 0; y < result.Height; y++){
                 for (int x = 0; x < result.Width; x++)
                 {
                     Color c = result.GetPixel(x, y);
@@ -46,8 +45,10 @@ namespace BmpLoaderNProcessor
                         Color.FromArgb(
                             Clamp(c.R + b),
                             Clamp(c.G + b),
-                            Clamp(c.B + b)));
+                            Clamp(c.B + b))
+                    );
                 }
+            }
 
             return result;
         }
@@ -67,7 +68,8 @@ namespace BmpLoaderNProcessor
                         Color.FromArgb(
                             255 - c.R,
                             255 - c.G,
-                            255 - c.B));
+                            255 - c.B)
+                    );
                 }
 
             return result;
@@ -77,7 +79,7 @@ namespace BmpLoaderNProcessor
         {
             Bitmap gray = ToGray(source);
 
-            for (int y = 0; y < gray.Height; y++)
+            for (int y = 0; y < gray.Height; y++){
                 for (int x = 0; x < gray.Width; x++)
                 {
                     int value = gray.GetPixel(x, y).R;
@@ -87,8 +89,10 @@ namespace BmpLoaderNProcessor
                     gray.SetPixel(
                         x,
                         y,
-                        Color.FromArgb(value, value, value));
+                        Color.FromArgb(value, value, value)
+                    );
                 }
+            }
 
             return gray;
         }
@@ -99,25 +103,32 @@ namespace BmpLoaderNProcessor
 
             Bitmap gray = ToGray(bmp);
 
-            for (int y = 0; y < gray.Height; y++)
+            for (int y = 0; y < gray.Height; y++){
                 for (int x = 0; x < gray.Width; x++)
                 {
                     int v = gray.GetPixel(x, y).R;
 
                     H[v]++;
                 }
+            }
 
             return H;
         }
 
         public static Bitmap StretchContrast(Bitmap bmp, int q1, int q2)
         {
-            return Map(bmp, v => Clamp((v - q1) * 255 / (q2 - q1)));
+            return Map(
+                bmp,
+                v => Clamp((v - q1) * 255 / (q2 - q1))
+            );
         }
 
         public static Bitmap ShrinkContrast(Bitmap bmp, int q1, int q2)
         {
-            return Map(bmp, v => Clamp(q1 + v * (q2 - q1) / 255));
+            return Map(
+                bmp,
+                v => Clamp(q1 + v * (q2 - q1) / 255)
+            );
         }
 
         public static Bitmap Gamma(Bitmap bmp, double gamma)
@@ -126,7 +137,8 @@ namespace BmpLoaderNProcessor
                 bmp,
                 v => Clamp(
                     (int)(255 *
-                    Math.Pow(v / 255.0, gamma))));
+                    Math.Pow(v / 255.0, gamma)))
+            );
         }
 
         private static Bitmap Map(
@@ -135,7 +147,7 @@ namespace BmpLoaderNProcessor
         {
             Bitmap result = new Bitmap(source);
 
-            for (int y = 0; y < result.Height; y++)
+            for (int y = 0; y < result.Height; y++){
                 for (int x = 0; x < result.Width; x++)
                 {
                     Color c = result.GetPixel(x, y);
@@ -146,8 +158,10 @@ namespace BmpLoaderNProcessor
                         Color.FromArgb(
                             transform(c.R),
                             transform(c.G),
-                            transform(c.B)));
+                            transform(c.B))
+                    );
                 }
+            }
 
             return result;
         }

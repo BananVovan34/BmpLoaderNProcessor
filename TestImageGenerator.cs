@@ -12,7 +12,7 @@ namespace BmpLoaderNProcessor
         {
             Bitmap bmp = new Bitmap(512, 512);
 
-            for (int y = 0; y < bmp.Height; y++)
+            for (int y = 0; y < bmp.Height; y++){
                 for (int x = 0; x < bmp.Width; x++)
                 {
                     int value = x / 2;
@@ -23,8 +23,11 @@ namespace BmpLoaderNProcessor
                         Color.FromArgb(
                             value,
                             value,
-                            value));
+                            value
+                        )
+                    );
                 }
+            }
 
             return bmp;
         }

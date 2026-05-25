@@ -75,8 +75,7 @@ namespace BmpLoaderNProcessor
 
                     reader.ReadByte();
 
-                    palette[i] =
-                        Color.FromArgb(r, g, b);
+                    palette[i] = Color.FromArgb(r, g, b);
                 }
             }
 
